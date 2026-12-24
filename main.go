@@ -8,10 +8,13 @@ import (
 		"time"
 )
 
+var commitHash = "dev"
+
 type pageData struct {
 	Title		string
 	StartedAt	string
 	ActivePath	string
+	Commit		string
 }
 
 func main() {
@@ -44,14 +47,16 @@ func main() {
 			Title:     "Home",
 			StartedAt: startedAt,
 			ActivePath: "/",
+			Commit:		commitHash,
 		})
 	})
 
 	mux.HandleFunc("/about", func(w http.ResponseWriter, r *http.Request) {
 		render(w, aboutTmpl, pageData{
-			Title:     "About",
-			StartedAt: startedAt,
+			Title:     	"About",
+			StartedAt: 	startedAt,
 			ActivePath: "/about",
+			Commit:		commitHash,
 		})
 	})
 

@@ -2,17 +2,20 @@
 
 APP_NAME	?= mrgleed-app
 PORT		?= 5001
+COMMIT   := $(shell git describe --always --dirty 2>/dev/null || echo unknown)
+LDFLAGS  := -X main.commitHash=$(COMMIT)
+
 
 .PHONY: dev check build clean dry-run deploy restart status logs
 
 dev:
-	PORT=$(PORT) go run .
+	PORT=$(PORT) go run -ldflags "$(LDFLAGS)" .
 
 check:
 	go vet ./...
 
 build: check
-	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o $(APP_NAME) .
+	GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags "$(LDFLAGS)" -o $(APP_NAME) .
 
 clean:
 	rm -f $(APP_NAME)
