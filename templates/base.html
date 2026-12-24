@@ -1,0 +1,20 @@
+{{define "base"}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} — mrgleed.co.uk</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="card">
+    <nav class="nav">
+      <a href="/"{{if eq .ActivePath "/"}} class="active" aria-current="page"{{end}}>Home</a>
+      <a href="/about"{{if eq .ActivePath "/about"}} class="active" aria-current="page"{{end}}>About</a>
+    </nav>   
+    {{template "content" .}}
+  </main>
+</body>
+</html>
+{{end}}
