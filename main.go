@@ -9,12 +9,21 @@ import (
 )
 
 var commitHash = "dev"
+const repoURL = "https://github.com/Norcinu/mrgleed-web"
+
+type userView struct {
+	Name	string
+	Avatar	string
+}
 
 type pageData struct {
 	Title		string
 	StartedAt	string
 	ActivePath	string
 	Commit		string
+	RepoURL		string
+	Year		int
+	User		*userView
 }
 
 func main() {
@@ -29,6 +38,17 @@ func main() {
 	aboutTmpl := template.Must(template.ParseFiles("templates/base.html", "templates/about.html"))
 
 	render := func(w http.ResponseWriter, tmpl *template.Template, data pageData) {
+		data.Commit = commitHash
+		data.RepoURL = repoURL
+		data.Year = time.Now().Year()
+		data.StartedAt = startedAt
+		
+		// Temp user for dev purposes.
+		data.User = &userView {
+			Name:	"mrgleed",
+			Avatar:	"/static/default-avatar.svg",
+		}
+
 		if err := tmpl.ExecuteTemplate(w, "base", data); err != nil {
 			log.Printf("template execute error: %v", err)
 			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
@@ -44,22 +64,17 @@ func main() {
 			return
 		}
 		render(w, homeTmpl, pageData{
-			Title:     "Home",
-			StartedAt: startedAt,
+			Title:      "mrgleed",
 			ActivePath: "/",
-			Commit:		commitHash,
 		})
 	})
 
 	mux.HandleFunc("/about", func(w http.ResponseWriter, r *http.Request) {
 		render(w, aboutTmpl, pageData{
-			Title:     	"About",
-			StartedAt: 	startedAt,
+			Title:      "Credits",
 			ActivePath: "/about",
-			Commit:		commitHash,
 		})
-	})
-
+	})	
 	
 	addr := "127.0.0.1:" + port
     log.Printf("listening on http://%s", addr)

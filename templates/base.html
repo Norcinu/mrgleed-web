@@ -8,13 +8,47 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main class="card">
-    <nav class="nav">
-      <a href="/"{{if eq .ActivePath "/"}} class="active" aria-current="page"{{end}}>Home</a>
-      <a href="/about"{{if eq .ActivePath "/about"}} class="active" aria-current="page"{{end}}>About</a>
-    </nav>   
-    {{template "content" .}}
+  <header class="topbar">
+    <a href="/" class="brand">mrgleed.co.uk</a>
+
+    <div class="user-area">
+      {{if .User}}
+      <details class="user-menu">
+        <summary class="user-trigger">
+          <img src="{{.User.Avatar}}" alt="{{.User.Name}} avatar" class="user-avatar">
+          <span class="user-name">{{.User.Name}}</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="dropdown">
+          <a href="/profile">View Profile</a>
+          <a href="/settings">Settings</a>
+          <hr>
+          <a href="/logout" class="danger">Log Out</a>
+        </div>
+      </details>
+      {{else}}
+      <a href="/login" class="login-link">Log In</a>
+      {{end}}
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="card">
+      {{template "content" .}}
+    </section>
   </main>
+
+  <footer class="footer">
+    <span>&copy; {{.Year}} mrgleed.co.uk</span>
+    <span>
+      Build:
+      {{if eq .Commit "dev"}}
+        <code>dev</code>
+      {{else}}
+        <a href="{{.RepoURL}}/commit/{{.Commit}}" target="_blank" rel="noopener noreferrer"><code>{{.Commit}}</code></a>
+      {{end}}
+    </span>
+  </footer>
 </body>
 </html>
 {{end}}

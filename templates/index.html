@@ -8,11 +8,15 @@
 </head>
 <body>
     {{define "content"}}
-    <h1>{{.Title}}</h1>
-    <p class="status">Server is up and running.</p>
-    <ul class="meta">
-        <li><span>Started</span> <strong>{{.StartedAt}}</strong></li>
-    </ul>
+    <div class="menu-wrap">
+        <h1 class="game-title">{{.Title}}</h1>
+        <nav class="game-menu" aria-label="Main Menu">
+            <a href="/play" class="menu-item menu-primary">New Game</a>
+            <a href="/load" class="menu-item">Load Game</a>
+            <a href="/scores" class="menu-item">High Scores</a>
+            <a href="/about" class="menu-item">Credits</a>
+        </nav>
+    </div>
     {{end}}
 </body>
 </html>
