@@ -18,6 +18,7 @@ type userView struct {
 
 type pageData struct {
 	Title		string
+	Message		string
 	StartedAt	string
 	ActivePath	string
 	Commit		string
@@ -34,8 +35,9 @@ func main() {
         port = "5001"    
     }
 
-	homeTmpl := template.Must(template.ParseFiles("templates/base.html", "templates/index.html"))
-	aboutTmpl := template.Must(template.ParseFiles("templates/base.html", "templates/about.html"))
+	homeTmpl 	:= template.Must(template.ParseFiles("templates/base.html", "templates/index.html"))
+	aboutTmpl 	:= template.Must(template.ParseFiles("templates/base.html", "templates/about.html"))
+	stubTmpl 	:= template.Must(template.ParseFiles("templates/base.html", "templates/stub.html"))
 
 	render := func(w http.ResponseWriter, tmpl *template.Template, data pageData) {
 		data.Commit = commitHash
@@ -74,7 +76,25 @@ func main() {
 			Title:      "Credits",
 			ActivePath: "/about",
 		})
-	})	
+	})
+
+	stub := func(path, title, msg string) {
+		mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
+			render(w, stubTmpl, pageData{
+				Title:      title,
+				Message:    msg,
+				ActivePath: path,
+			})
+		})
+	}
+
+	stub("/play", "New Game", "2D vertical-scrolling space shooter canvas goes here.")
+	stub("/load", "Load Game", "Saved runs and checkpoints will appear here.")
+	stub("/scores", "High Scores", "Leaderboard entries will appear here.")
+	stub("/profile", "Profile", "Player stats, avatar, and pilot info will appear here.")
+	stub("/settings", "Settings", "Audio, controls, and display preferences will appear here.")
+	stub("/logout", "Log Out", "Session logout will be wired up once real auth is added.")
+	stub("/login", "Log In", "Login form will be wired up once real auth is added.")
 	
 	addr := "127.0.0.1:" + port
     log.Printf("listening on http://%s", addr)
